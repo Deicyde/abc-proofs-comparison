@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two abc proofs compared</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff;
+    --surface-2: #f6f6f4;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --rule: #e3e3e0;
+    --series-1: #257de0;   /* shared */
+    --series-2: #f47230;   /* different */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 1500px; background: var(--surface-1); }
+  body {
+    font-family: -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: 1200px; height: 1500px; padding: 60px 64px 48px; display: flex; flex-direction: column; }
+
+  .kicker { font-size: 19px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  h1 { font-size: 58px; line-height: 1.06; font-weight: 750; letter-spacing: -0.02em; margin-top: 14px; }
+  .sub { font-size: 24px; line-height: 1.4; color: var(--text-secondary); margin-top: 16px; max-width: 1000px; }
+
+  .hero { display: flex; align-items: center; gap: 32px; margin-top: 28px; padding: 24px 32px; background: var(--surface-2); border-radius: 16px; }
+  .hero .num { font-size: 104px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: var(--text-primary); white-space: nowrap; }
+  .hero .num .bar { display: block; height: 8px; border-radius: 4px; background: var(--series-1); margin-top: 10px; }
+  .hero .txt { font-size: 27px; line-height: 1.35; }
+  .hero .txt b { font-weight: 700; }
+  .hero .txt span { color: var(--text-secondary); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 30px; }
+  .col h2 { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 2px solid var(--rule); }
+  .key { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+  .key.same { background: var(--series-1); }
+  .key.diff { background: var(--series-2); }
+  .col h2 small { font-size: 18px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-secondary); margin-left: auto; }
+  .item { display: flex; gap: 14px; padding: 13px 0 0; }
+  .item .tick { width: 4px; border-radius: 2px; flex: none; margin: 4px 0 2px; }
+  .same .item .tick { background: var(--series-1); }
+  .diff .item .tick { background: var(--series-2); }
+  .item .name { font-size: 23px; font-weight: 700; line-height: 1.25; }
+  .item .det { font-size: 19.5px; line-height: 1.4; color: var(--text-secondary); margin-top: 3px; }
+
+  .chart { margin-top: 30px; }
+  .chart h3 { font-size: 25px; font-weight: 700; }
+  .chart h3 span { font-weight: 400; color: var(--text-secondary); }
+  .rows { position: relative; margin-top: 16px; }
+  .row { display: grid; grid-template-columns: 330px 1fr 150px; align-items: center; height: 44px; }
+  .row .lab { font-size: 20px; }
+  .track { position: relative; height: 44px; }
+  .grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+  .range { position: absolute; top: 14px; height: 16px; border-radius: 4px; background: var(--series-1); }
+  .row .val { font-size: 21px; font-weight: 700; padding-left: 18px; }
+  .axis { display: grid; grid-template-columns: 330px 1fr 150px; margin-top: 4px; }
+  .axis .ticks { position: relative; height: 22px; }
+  .axis .ticks span { position: absolute; transform: translateX(-50%); font-size: 16px; color: var(--text-secondary); }
+  .axis .ticks span.first { transform: none; }
+
+  .foot { margin-top: auto; padding-top: 22px; border-top: 2px solid var(--rule); }
+  .foot p { font-size: 19.5px; line-height: 1.45; }
+  .foot p b { font-weight: 700; }
+  .foot .small { font-size: 15.5px; color: var(--text-secondary); margin-top: 10px; line-height: 1.45; }
+</style>
+</head>
+<body class="viz-root">
+<div class="page">
+  <div class="kicker">The abc conjecture · two machine-assisted proofs</div>
+  <h1>Same auxiliary polynomial.<br>Different endgames.</h1>
+  <p class="sub">A step-by-step comparison of the Alpöge–Claude and OpenAI proofs of abc, read from their public Lean and TeX sources.</p>
+
+  <div class="hero">
+    <div class="num">~25%<span class="bar"></span></div>
+    <div class="txt"><b>of each abc-specific proof is the same mathematics:</b> the construction of the auxiliary polynomial. <span>No code is shared; each side wrote its own Lean.</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="col same">
+      <h2><span class="key same"></span>The same<small>first half</small></h2>
+      <div class="item"><div class="tick"></div><div><div class="name">Witt vectors over a finite field</div><div class="det">A nonzero form in the same three directions: a, b and c</div></div></div>
+      <div class="item"><div class="tick"></div><div><div class="name">Existence by weighted counting</div><div class="det">Identical Gibbs weight: energy j·p<sup>j</sup> per digit, harmonic gain</div></div></div>
+      <div class="item"><div class="tick"></div><div><div class="name">Vanishing conditions</div><div class="det">Order ((e−1)/2 − O(ε)·e)·D; loss e+s per unit of weight against OpenAI's e+s−1</div></div></div>
+      <div class="item"><div class="tick"></div><div><div class="name">Removing Witt digits</div><div class="det">The same identity as a lemma in OpenAI's Vojta paper; Alpöge–Claude's bound is far smaller</div></div></div>
+      <div class="item"><div class="tick"></div><div><div class="name">Grouping prime powers</div><div class="det">The same scheme as that Vojta appendix, not OpenAI's abc paper</div></div></div>
+    </div>
+    <div class="col diff">
+      <h2><span class="key diff"></span>Different<small>second half</small></h2>
+      <div class="item"><div class="tick"></div><div><div class="name">Turning the form into a contradiction</div><div class="det">Alpöge–Claude: a vanishing criterion in a "Gaussian geometry". OpenAI: probe matrices, a certificate, tensor prices at four points.</div></div></div>
+      <div class="item"><div class="tick"></div><div><div class="name">How many counterexamples</div><div class="det">One triple against, in OpenAI's direct route, a long list of triples</div></div></div>
+      <div class="item"><div class="tick"></div><div><div class="name">Ultrafilters</div><div class="det">Alpöge–Claude: only to build its geometry. OpenAI: none.</div></div></div>
+      <div class="item"><div class="tick"></div><div><div class="name">Constants</div><div class="det">tow<sub>3</sub>(12n+90) against about tow<sub>4</sub> (OpenAI Lean) and tow<sub>6</sub> (TeX)</div></div></div>
+    </div>
+  </div>
+
+  <div class="chart">
+    <h3>How much is the same? <span>It depends on what you measure.</span></h3>
+    <div class="rows">
+      <div class="row"><div class="lab">Steps of the argument</div><div class="track"><div class="grid" style="left:0"></div><div class="grid" style="left:25%"></div><div class="grid" style="left:50%"></div><div class="grid" style="left:75%"></div><div class="grid" style="left:100%"></div><div class="range" style="left:47%;width:18%"></div></div><div class="val">47–65%</div></div>
+      <div class="row"><div class="lab">abc-specific Lean code</div><div class="track"><div class="grid" style="left:0"></div><div class="grid" style="left:25%"></div><div class="grid" style="left:50%"></div><div class="grid" style="left:75%"></div><div class="grid" style="left:100%"></div><div class="range" style="left:20%;width:5%"></div></div><div class="val">20–25%</div></div>
+      <div class="row"><div class="lab">OpenAI's abc paper</div><div class="track"><div class="grid" style="left:0"></div><div class="grid" style="left:25%"></div><div class="grid" style="left:50%"></div><div class="grid" style="left:75%"></div><div class="grid" style="left:100%"></div><div class="range" style="left:11%;width:10%"></div></div><div class="val">11–21%</div></div>
+      <div class="row"><div class="lab">Everything the Lean imports</div><div class="track"><div class="grid" style="left:0"></div><div class="grid" style="left:25%"></div><div class="grid" style="left:50%"></div><div class="grid" style="left:75%"></div><div class="grid" style="left:100%"></div><div class="range" style="left:4%;width:2%"></div></div><div class="val">4–6%</div></div>
+    </div>
+    <div class="axis"><div></div><div class="ticks"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div><div></div></div>
+  </div>
+
+  <div class="foot">
+    <p><b>Whether either side saw the other's work is unclear.</b> OpenAI's papers say they were written without knowledge of the Alpöge–Claude proofs, and every shared choice is natural for a Witt-vector version of the Roth and Stepanov methods.</p>
+    <p class="small">Ranges are low and high counts. Steps: 8 of 17 identical, 11 with those the same in role. Figures leave out a planar tensor foundation both corpora share; the classification of code is approximate. Sources: github.com/AndrewVSutherland/alpoge-anon-claude · github.com/openai/math</p>
+  </div>
+</div>
+</body>
+</html>

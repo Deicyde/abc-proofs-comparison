@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two abc proofs, animated</title>
+<style>
+  :root {
+    --bg: #191919; --ink: #efefef; --quiet: #9c9c9c; --rule: #3a3a3a; --panel: #222222;
+    --blue: #338ced; --orange: #e76624; --aqua: #00a888; --red: #eb6263;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: -apple-system, "SF Pro Display", system-ui, "Helvetica Neue", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .scene, .abs { position: absolute; }
+  .scene { inset: 0; opacity: 0; }
+  .o { opacity: 0; }
+  .kicker { font-size: 30px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--quiet); }
+  .quiet { color: var(--quiet); }
+  .cap { font-size: 46px; line-height: 1.35; }
+  .h { font-size: 60px; font-weight: 750; letter-spacing: -0.015em; }
+  .key { display: inline-block; width: 30px; height: 30px; border-radius: 8px; vertical-align: -3px; margin-right: 18px; }
+  .bar { height: 56px; border-radius: 6px; }
+  .tile { width: 88px; height: 88px; border-radius: 14px; border: 3px solid var(--blue); background: rgba(51,140,237,0.14); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; }
+  .tile.big { width: 120px; }
+  .rowlab { width: 90px; font-size: 52px; font-weight: 700; color: var(--quiet); }
+  .digit { width: 96px; height: 120px; border-radius: 14px; border: 3px solid var(--blue); display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 700; background: rgba(51,140,237,0.14); }
+  .panel { border-radius: 24px; border: 3px solid var(--rule); background: var(--panel); padding: 36px 40px; }
+  .ph { font-size: 46px; font-weight: 750; padding-bottom: 22px; border-bottom: 3px solid var(--rule); }
+  .pl { font-size: 36px; line-height: 1.38; margin-top: 24px; }
+  .badge { display: inline-flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 750; color: var(--red); border: 3px solid var(--red); border-radius: 14px; padding: 8px 22px; }
+  .check { color: var(--blue); font-weight: 800; }
+  table { border-collapse: collapse; }
+  td, th { font-size: 40px; padding: 18px 26px; text-align: left; }
+  th { font-size: 38px; font-weight: 750; }
+  td.c { text-align: center; font-size: 52px; }
+  tr.row td { border-top: 2px solid var(--rule); }
+</style>
+</head>
+<body>
+
+<!-- 1 · title -->
+<div class="scene" id="s1">
+  <div class="abs kicker" style="left:160px; top:300px">The abc conjecture</div>
+  <div class="abs" id="s1t" style="left:160px; top:360px; font-size:104px; font-weight:800; line-height:1.08; letter-spacing:-0.02em">Two AI-assisted proofs.<br>Are they the same?</div>
+  <div class="abs quiet o" id="s1s" style="left:160px; top:640px; font-size:44px">Alpöge–Claude and OpenAI, compared step by step</div>
+</div>
+
+<!-- 2a · what abc is about -->
+<div class="scene" id="s2a">
+  <div class="abs kicker" style="left:160px; top:110px">What abc is about</div>
+  <div class="abs" style="left:160px; top:170px; font-size:150px; font-weight:800">1 + 8 = 9</div>
+  <div class="abs quiet o cap" id="s2f" style="left:160px; top:380px">8 = 2 × 2 × 2 &nbsp;&nbsp;&nbsp; 9 = 3 × 3</div>
+  <div class="abs o cap" id="s2p" style="left:160px; top:470px">The distinct primes are 2 and 3. Their product is <b>6</b>.</div>
+  <div class="abs o" id="s2bars" style="left:160px; top:600px">
+    <div style="display:flex; align-items:center; gap:28px"><div class="bar" id="s2c" style="width:810px; background:var(--blue)"></div><div class="cap"><b>9</b> <span class="quiet">= c</span></div></div>
+    <div style="display:flex; align-items:center; gap:28px; margin-top:22px"><div class="bar" id="s2r" style="width:540px; background:var(--quiet)"></div><div class="cap"><b>6</b> <span class="quiet">= product of distinct primes</span></div></div>
+  </div>
+  <div class="abs o cap" id="s2cap" style="left:160px; top:860px; width:1600px">So here c is bigger than the product of the distinct primes in a, b and c.</div>
+</div>
+
+<!-- 2b · the conjecture -->
+<div class="scene" id="s2b">
+  <div class="abs kicker" style="left:160px; top:110px">An extreme example</div>
+  <div class="abs" style="left:160px; top:170px; font-size:100px; font-weight:800">2 + 6,436,341 = 6,436,343</div>
+  <div class="abs quiet cap" style="left:160px; top:320px">6,436,341 = 3<sup>10</sup> × 109 &nbsp;&nbsp;&nbsp;&nbsp; 6,436,343 = 23<sup>5</sup></div>
+  <div class="abs o" id="s3bars" style="left:160px; top:440px">
+    <div style="display:flex; align-items:center; gap:28px"><div class="bar" id="s3c" style="width:1180px; background:var(--blue)"></div><div class="cap"><b>6,436,343</b> <span class="quiet">= c</span></div></div>
+    <div style="display:flex; align-items:center; gap:28px; margin-top:22px"><div class="bar" style="width:6px; background:var(--quiet)"></div><div class="cap"><b>15,042</b> <span class="quiet">= 2 × 3 × 109 × 23</span></div></div>
+  </div>
+  <div class="abs o cap" id="s3cap" style="left:160px; top:690px; width:1600px">Here c is 428 times the product. <b>The abc conjecture:</b> for any exponent above 1, c exceeds the product raised to that exponent only finitely often.</div>
+</div>
+
+<!-- 3 · contradiction setup -->
+<div class="scene" id="s3">
+  <div class="abs h" style="left:160px; top:110px">Both proofs argue by contradiction</div>
+  <div class="abs" style="left:160px; top:260px">
+    <div style="display:flex; align-items:center; gap:14px; height:110px"><div class="rowlab">a</div><div class="tile o" id="ta0">2</div></div>
+    <div style="display:flex; align-items:center; gap:14px; height:110px; margin-top:18px"><div class="rowlab">b</div>
+      <div class="tile o" id="tb0">3</div><div class="tile o" id="tb1">3</div><div class="tile o" id="tb2">3</div><div class="tile o" id="tb3">3</div><div class="tile o" id="tb4">3</div><div class="tile o" id="tb5">3</div><div class="tile o" id="tb6">3</div><div class="tile o" id="tb7">3</div><div class="tile o" id="tb8">3</div><div class="tile o" id="tb9">3</div><div class="tile big o" id="tb10" style="border-color:var(--quiet); background:transparent">109</div></div>
+    <div style="display:flex; align-items:center; gap:14px; height:110px; margin-top:18px"><div class="rowlab">c</div>
+      <div class="tile o" id="tc0">23</div><div class="tile o" id="tc1">23</div><div class="tile o" id="tc2">23</div><div class="tile o" id="tc3">23</div><div class="tile o" id="tc4">23</div></div>
+  </div>
+  <div class="abs o cap" id="s3cap2" style="left:160px; top:780px; width:1600px">Suppose a, b and c are packed with repeated prime factors, far more than abc allows. Each proof derives a contradiction.</div>
+</div>
+
+<!-- 4 · part 1, shared -->
+<div class="scene" id="s4">
+  <div class="abs h" style="left:160px; top:90px"><span class="key" style="background:var(--blue)"></span>Part 1 · the same in both proofs</div>
+
+  <div class="abs" id="s4a" style="left:0; top:0; width:1920px; height:1080px">
+    <svg class="abs" style="left:160px; top:230px" width="920" height="600" viewBox="0 0 920 600">
+      <line x1="0" y1="300" x2="920" y2="300" stroke="#3a3a3a" stroke-width="3"/>
+      <path id="curve" d="" fill="none" stroke="#338ced" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="184" cy="300" r="13" fill="#efefef"/><circle cx="460" cy="300" r="13" fill="#efefef"/><circle cx="736" cy="300" r="13" fill="#efefef"/>
+    </svg>
+    <div class="abs quiet" id="order" style="left:160px; top:850px; font-size:38px">vanishing order: 1</div>
+    <div class="abs o cap" id="s4c1" style="left:1160px; top:300px; width:640px">Build a polynomial that is extremely flat, vanishing to very high order, along the repeated prime factors.</div>
+    <div class="abs o cap quiet" id="s4c2" style="left:1160px; top:620px; width:640px">It must do this in three directions at once: for a, for b and for c.</div>
+  </div>
+
+  <div class="abs o" id="s4b" style="left:0; top:0; width:1920px; height:1080px">
+    <div class="abs cap quiet" style="left:160px; top:300px">6,436,343 written in base 7:</div>
+    <div class="abs" id="digits" style="left:160px; top:400px; display:flex; gap:16px"></div>
+    <div class="abs cap" style="left:160px; top:640px; width:1600px">Both work with the base-p digits of numbers, for a well-chosen prime p. Mathematicians call these Witt vectors.</div>
+  </div>
+
+  <div class="abs o" id="s4d" style="left:160px; top:250px">
+    <table>
+      <tr><th></th><th style="color:var(--orange)">Alpöge–Claude</th><th style="color:var(--aqua)">OpenAI</th></tr>
+      <tr class="row o" id="r1"><td>The same three directions</td><td class="c check">✓</td><td class="c check">✓</td></tr>
+      <tr class="row o" id="r2"><td>The same counting argument to show it exists</td><td class="c check">✓</td><td class="c check">✓</td></tr>
+      <tr class="row o" id="r3"><td>The same rules for how flat it must be</td><td class="c check">✓</td><td class="c check">✓</td></tr>
+    </table>
+    <div class="o cap" id="s4dc" style="margin-top:60px; width:1600px"><b>Both build essentially the same polynomial, in the same way.</b></div>
+  </div>
+</div>
+
+<!-- 5 · part 2, different -->
+<div class="scene" id="s5">
+  <div class="abs h" style="left:120px; top:56px">Part 2 · different endgames</div>
+  <div class="abs panel" style="left:120px; top:160px; width:810px; height:880px">
+    <div class="ph"><span class="key" style="background:var(--orange)"></span>Alpöge–Claude</div>
+    <div class="pl o" id="L1"><b>One counterexample at a time.</b></div>
+    <div class="o" id="Ldots" style="margin-top:16px; display:flex; gap:12px; align-items:center"><div style="width:26px; height:26px; border-radius:13px; background:var(--orange)"></div></div>
+    <div class="pl o" id="L2">A general criterion forces the polynomial to vanish there, modulo a prime p.</div>
+    <div class="pl o" id="L3">But a direct check shows its value there is a power of b × c, which p does not divide.</div>
+    <div class="o" id="LB" style="margin-top:40px"><span class="badge">✗ Contradiction</span></div>
+  </div>
+  <div class="abs panel" style="left:990px; top:160px; width:810px; height:880px">
+    <div class="ph"><span class="key" style="background:var(--aqua)"></span>OpenAI</div>
+    <div class="pl o" id="R1"><b>Many counterexamples at once</b> <span class="quiet">(or one, plus many helper primes).</span></div>
+    <div class="o" id="Rdots" style="margin-top:16px; display:flex; gap:12px; align-items:center"></div>
+    <div class="pl o" id="R2">Turn the polynomial into large tables of numbers, called tensors.</div>
+    <div class="o" id="grid" style="margin-top:18px; display:grid; grid-template-columns:repeat(16, 22px); gap:5px"></div>
+    <div class="pl o" id="R3">A count over all primes bounds their "price" from below; savings from the polynomial push it lower.</div>
+    <div class="o" id="pbars" style="position:relative; margin-top:56px; height:66px; width:720px">
+      <div style="position:absolute; left:0; top:12px; height:40px; border-radius:6px; background:var(--aqua)" id="pest"></div>
+      <div style="position:absolute; left:430px; top:0; width:5px; height:66px; background:var(--ink)"></div>
+      <div class="quiet" style="position:absolute; left:432px; top:-40px; transform:translateX(-50%); font-size:28px; white-space:nowrap">lower bound</div>
+    </div>
+    <div class="o" id="RB" style="margin-top:26px"><span class="badge">✗ Contradiction</span></div>
+  </div>
+</div>
+
+<!-- 6 · verdict -->
+<div class="scene" id="s6">
+  <div class="abs" style="left:160px; top:230px; font-size:96px; font-weight:800; letter-spacing:-0.02em; line-height:1.1">Same first half.<br>Different endgames.</div>
+  <div class="abs o cap" id="s6a" style="left:160px; top:530px; width:1600px">The endgames still share one principle: a product formula over all primes.</div>
+  <div class="abs o cap quiet" id="s6b" style="left:160px; top:680px; width:1600px">OpenAI's papers say they were written without knowledge of the Alpöge–Claude proofs. Whether either side saw the other's work is unclear.</div>
+</div>
+
+<!-- 7 · sources -->
+<div class="scene" id="s7">
+  <div class="abs kicker" style="left:160px; top:360px">Sources</div>
+  <div class="abs cap" style="left:160px; top:420px">github.com/AndrewVSutherland/alpoge-anon-claude<br>github.com/openai/math</div>
+  <div class="abs cap quiet" style="left:160px; top:620px; width:1600px">A simplified summary of a comparison of their public Lean and TeX sources, December 2026.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const S = [ ['s1', 0, 5.5], ['s2a', 5.5, 12], ['s2b', 12, 20.5], ['s3', 20.5, 27.5], ['s4', 27.5, 46], ['s5', 46, 63], ['s6', 63, 72], ['s7', 72, 76.5] ];
+const DURATION = 76.5;
+
+// digits of 6,436,343 in base 7
+(() => { let n = 6436343, d = []; while (n) { d.push(n % 7); n = Math.floor(n / 7); } d.reverse();
+  for (const x of d) { const e = document.createElement('div'); e.className = 'digit'; e.textContent = x; $('digits').appendChild(e); } })();
+(() => { for (let i = 0; i < 12; i++) { const e = document.createElement('div'); e.style.cssText = 'width:26px;height:26px;border-radius:13px;background:#00a888'; $('Rdots').appendChild(e); } })();
+// tensor grid: 4 x 16 cells with fixed shades
+(() => { for (let i = 0; i < 32; i++) { const e = document.createElement('div'); const v = 0.18 + 0.82 * Math.abs(Math.sin(i * 12.9898 + 4.1) * 0.5 + Math.cos(i * 3.7) * 0.5);
+  e.style.cssText = `width:22px;height:22px;border-radius:4px;background:#00a888;opacity:${Math.min(1, v).toFixed(2)}`; $('grid').appendChild(e); } })();
+
+function scene(id, a, b, t) { const o = Math.min(ease((t - a) / 0.6), ease((b - t) / 0.6)); $(id).style.opacity = o; return o; }
+function appear(id, t0, t, dy = 24, dur = 0.6) { const k = ease((t - t0) / dur); const e = $(id); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * dy}px)`; }
+function swap(id, a, b, t) { const k = Math.min(ease((t - a) / 0.5), ease((b - t) / 0.5)); $(id).style.opacity = k; }
+
+function curvePath(k) {
+  const W = 920, roots = [0.2, 0.5, 0.8]; const xs = [], ys = []; let m = 0;
+  for (let i = 0; i <= 400; i++) { const x = 0.02 + 0.96 * i / 400; const sn = Math.sin(Math.PI * (x - 0.2) / 0.3); let y = Math.sign(sn) * Math.pow(Math.abs(sn), k); y *= 0.85 + 0.15 * Math.sin(5 * x + 1.1); xs.push(x); ys.push(y); m = Math.max(m, Math.abs(y)); }
+  let d = ''; for (let i = 0; i < xs.length; i++) { const px = xs[i] * W, py = 300 - 250 * ys[i] / m; d += (i ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1); }
+  return d;
+}
+
+window.render = function (t) {
+  for (const [id, a, b] of S) scene(id, a, b, t);
+  // 1
+  appear('s1s', 1.6, t);
+  // 2a
+  appear('s2f', 7.0, t); appear('s2p', 8.4, t); appear('s2bars', 9.6, t, 0);
+  $('s2c').style.width = (810 * ease((t - 9.6) / 0.9)) + 'px'; $('s2r').style.width = (540 * ease((t - 9.9) / 0.9)) + 'px';
+  appear('s2cap', 10.6, t);
+  // 2b
+  appear('s3bars', 13.6, t, 0); $('s3c').style.width = (1180 * ease((t - 13.6) / 1.4)) + 'px';
+  appear('s3cap', 15.4, t);
+  // 3
+  appear('ta0', 21.4, t, 16, 0.35);
+  for (let i = 0; i <= 10; i++) appear('tb' + i, 21.8 + i * 0.16, t, 16, 0.35);
+  for (let i = 0; i <= 4; i++) appear('tc' + i, 23.6 + i * 0.2, t, 16, 0.35);
+  appear('s3cap2', 24.2, t);
+  // 4: three sub-phases
+  swap('s4a', 27.5, 35.2, t); swap('s4b', 35.4, 39.6, t); swap('s4d', 39.8, 47, t);
+  const k = 1 + Math.min(5, Math.max(0, Math.floor((t - 28.6) / 0.9)));
+  const kk = Math.max(1, Math.min(6, 1 + (t - 28.6) / 0.9));
+  $('curve').setAttribute('d', curvePath(kk)); $('order').textContent = 'vanishing order: ' + k;
+  appear('s4c1', 28.4, t); appear('s4c2', 31.6, t);
+  appear('r1', 40.4, t); appear('r2', 41.0, t); appear('r3', 41.6, t); appear('s4dc', 42.2, t);
+  // 5
+  appear('L1', 47.0, t); appear('R1', 47.0, t); appear('Ldots', 47.5, t, 10); appear('Rdots', 47.5, t, 10);
+  appear('L2', 49.6, t); appear('R2', 49.6, t); appear('grid', 50.2, t, 10);
+  appear('L3', 53.0, t); appear('R3', 53.0, t); appear('pbars', 54.0, t, 0);
+  $('pest').style.width = (640 - 340 * ease((t - 55.0) / 1.6)) + 'px';
+  appear('LB', 57.0, t); appear('RB', 57.0, t);
+  // 6
+  appear('s6a', 65.0, t); appear('s6b', 67.4, t);
+};
+window.DURATION = DURATION;
+render(0);
+</script>
+</body>
+</html>

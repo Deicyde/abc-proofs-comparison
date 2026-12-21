@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the two abc proofs work</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff;
+    --surface-2: #f6f6f4;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --rule: #e3e3e0;
+    --axis: #9a9a96;
+    --series-1: #257de0;   /* both proofs */
+    --series-2: #f47230;   /* Alpöge–Claude */
+    --series-3: #00b894;   /* OpenAI */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 1500px; background: var(--surface-1); }
+  body {
+    font-family: -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: 1200px; height: 1500px; padding: 56px 64px 44px; display: flex; flex-direction: column; }
+
+  .kicker { font-size: 19px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  h1 { font-size: 60px; line-height: 1.06; font-weight: 750; letter-spacing: -0.02em; margin-top: 12px; }
+  .sub { font-size: 23.5px; line-height: 1.42; color: var(--text-secondary); margin-top: 14px; }
+
+  .panel { margin-top: 28px; padding: 24px 28px 26px; border-radius: 16px; border: 2px solid var(--series-1); background: rgba(37,125,224,0.07); }
+  .phead { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .phead small { margin-left: auto; font-size: 18px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-secondary); }
+  .key { width: 20px; height: 20px; border-radius: 6px; flex: none; }
+  .k1 { background: var(--series-1); } .k2 { background: var(--series-2); } .k3 { background: var(--series-3); }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; row-gap: 16px; margin-top: 16px; }
+
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .n { width: 34px; height: 34px; border-radius: 17px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; border: 2px solid; background: var(--surface-1); margin-top: -2px; }
+  .n1 { border-color: var(--series-1); } .n2 { border-color: var(--series-2); } .n3 { border-color: var(--series-3); }
+  .name { font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .det { font-size: 18.5px; line-height: 1.4; color: var(--text-secondary); margin-top: 4px; }
+
+  .fork { display: block; margin: 6px 0 2px; }
+
+  .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .lane { border: 2px solid var(--rule); border-radius: 16px; padding: 20px 24px 22px; display: flex; flex-direction: column; }
+  .lhead { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--rule); }
+  .lhead b { font-size: 24px; font-weight: 750; }
+  .lhead .tag { font-size: 18px; color: var(--text-secondary); margin-left: auto; }
+  .lane .step { margin-top: 16px; }
+  .result { margin-top: auto; padding-top: 16px; }
+  .result div { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-size: 18px; line-height: 1.42; }
+  .result b { font-weight: 700; }
+
+  .meet { margin-top: 30px; display: flex; gap: 18px; align-items: flex-start; }
+  .meet .bar { width: 5px; align-self: stretch; border-radius: 3px; background: var(--axis); flex: none; }
+  .meet p { font-size: 20px; line-height: 1.45; }
+  .meet p b { font-weight: 700; }
+
+  .foot { margin-top: auto; padding-top: 14px; border-top: 2px solid var(--rule); font-size: 15.5px; line-height: 1.45; color: var(--text-secondary); }
+</style>
+</head>
+<body class="viz-root">
+<div class="page">
+  <div class="kicker">The abc conjecture · two machine-assisted proofs</div>
+  <h1>How the two abc proofs work</h1>
+  <p class="sub">Both argue by contradiction. Suppose a + b = c with rad(abc) far smaller than c. Build an auxiliary polynomial, then derive two estimates that cannot both hold.</p>
+
+  <div class="panel">
+    <div class="phead"><span class="key k1"></span>Both proofs: the auxiliary polynomial<small>nearly identical in both</small></div>
+    <div class="sgrid">
+      <div class="step"><div class="n n1">1</div><div><div class="name">Assume a violation</div><div class="det">Coprime a + b = c with rad(abc) ≤ c<sup>1−ε</sup>, so a, b and c are full of repeated prime factors.</div></div></div>
+      <div class="step"><div class="n n1">2</div><div><div class="name">Group the prime powers</div><div class="det">Write a, b and c as products of high powers G<sup>e</sup>, times a small leftover.</div></div></div>
+      <div class="step"><div class="n n1">3</div><div><div class="name">Move to Witt vectors</div><div class="det">Pick an auxiliary prime p and use p-adic digits, Witt vectors over F<sub>p</sub>, as coordinates.</div></div></div>
+      <div class="step"><div class="n n1">4</div><div><div class="name">Build the form</div><div class="det">A nonzero P(X, Y), about half its weight on each variable, vanishing to order ≈ ½(e−1)·D along every G<sup>e</sup> in the directions of a, b and c. A weighted count of monomials shows it exists.</div></div></div>
+    </div>
+  </div>
+
+  <svg class="fork" width="1072" height="34" viewBox="0 0 1072 34" aria-hidden="true">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a9a96"/></marker></defs>
+    <path d="M258 0V30" stroke="#9a9a96" stroke-width="2" marker-end="url(#ah)"/>
+    <path d="M814 0V30" stroke="#9a9a96" stroke-width="2" marker-end="url(#ah)"/>
+  </svg>
+
+  <div class="lanes">
+    <div class="lane">
+      <div class="lhead"><span class="key k2"></span><b>Alpöge–Claude</b><span class="tag">one triple at a time</span></div>
+      <div class="step"><div class="n n2">5</div><div><div class="name">High index at the triple</div><div class="det">Taylor derivatives of P vanish to high order along the triple's factors. Index inequalities place them in nested "null spaces".</div></div></div>
+      <div class="step"><div class="n n2">6</div><div><div class="name">A vanishing criterion</div><div class="det">Every form in the null spaces vanishes at the triple's Witt point mod a good prime p. The proof weighs a "length" in a Gaussian geometry against a product formula over all primes.</div></div></div>
+      <div class="step"><div class="n n2">7</div><div><div class="name">Contradiction</div><div class="det">Removing the Witt digits puts (X₁(X₀+X₁))<sup>2κ+1</sup> in the null spaces. At the triple it equals a power of bc, which p does not divide.</div></div></div>
+      <div class="result"><div><b>Result:</b> c ≤ tow<sub>3</sub>(12n+90) · rad(abc)<sup>1+1/(n+1)</sup></div></div>
+    </div>
+    <div class="lane">
+      <div class="lhead"><span class="key k3"></span><b>OpenAI</b><span class="tag">probes and tensor prices</span></div>
+      <div class="step"><div class="n n3">5</div><div><div class="name">Probes</div><div class="det">Taylor coefficients of P give matrices S<sub>a</sub>, S<sub>b</sub>, S<sub>c</sub> over ℤ[i]. Summed over all places, their sizes show a saving when rad(abc) is small.</div></div></div>
+      <div class="step"><div class="n n3">6</div><div><div class="name">Certificate and transport</div><div class="det">A certificate G with G·S<sub>a</sub> ≡ I. Polarisation, a decoder and Hermite transport turn the probes into integral tensors.</div></div></div>
+      <div class="step"><div class="n n3">7</div><div><div class="name">Tensor prices</div><div class="det">Place a stack of these tensors at four points of a plane. An adelic comparison theorem bounds its price from below; the savings push it lower.</div></div></div>
+      <div class="result"><div><b>Result:</b> constants ≈ tow<sub>4</sub> (Lean) to tow<sub>6</sub> (TeX). The direct route uses a long list of triples; the effective routes, one triple and helper primes.</div></div>
+    </div>
+  </div>
+
+  <div class="meet"><div class="bar"></div><p><b>Where the second halves meet:</b> both rest on a product formula over all primes, and on the same planar tensor functional. Alpöge–Claude uses that functional only to show its Gaussian geometry exists. OpenAI's papers say they were written without knowledge of the Alpöge–Claude proofs.</p></div>
+
+  <div class="foot">Simplified from the public Lean and TeX sources: github.com/AndrewVSutherland/alpoge-anon-claude · github.com/openai/math. ε, e, D, κ and n are the proofs' own parameters; tow<sub>k</sub> is a tower of exponentials of height k.</div>
+</div>
+</body>
+</html>
